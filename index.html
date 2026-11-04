@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>DelMare — Moda Praia &amp; Casual em Santo André</title>
+  <meta name="description" content="Moda casual e praia com Colcci, Fórum e La Playa na DelMare, em Santo André. Malinha em casa sem compromisso, 3x sem juros e desconto no Pix." />
+  <meta name="theme-color" content="#3B2416" />
+
+  <!-- Open Graph / Twitter. PLACEHOLDER: quando houver domínio, trocar por URL absoluta (https://dominio/...) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="DelMare" />
+  <meta property="og:title" content="DelMare — Moda Praia &amp; Casual em Santo André" />
+  <meta property="og:description" content="Do mar à cidade, com estilo. Colcci, Fórum e La Playa com malinha em casa sem compromisso." />
+  <meta property="og:image" content="/-DelMare/img/og-delmare.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DelMare — Moda Praia &amp; Casual em Santo André" />
+  <meta name="twitter:description" content="Do mar à cidade, com estilo. Colcci, Fórum e La Playa em Santo André." />
+  <meta name="twitter:image" content="/-DelMare/img/og-delmare.jpg" />
+
+  <!-- Favicons gerados a partir de public/brand/logo-delmare.png (npm run images) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/-DelMare/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/-DelMare/brand/favicon-512.png" />
+  <link rel="apple-touch-icon" href="/-DelMare/brand/favicon-180.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" />
+
+  <!-- Dados estruturados da loja. PLACEHOLDER: endereço e URL -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "DelMare Moda Praia & Casual",
+    "description": "Moda casual e praia com Colcci, Fórum e La Playa em Santo André.",
+    "image": "/-DelMare/img/og-delmare.jpg",
+    "telephone": "+55 11 97293-9896",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "PLACEHOLDER",
+      "addressLocality": "Santo André",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "10:30",
+      "closes": "19:30"
+    }],
+    "paymentAccepted": "Pix, Cartão de crédito",
+    "sameAs": [
+      "https://www.instagram.com/del.mare_modapraia/",
+      "https://www.instagram.com/delmare.praiafem/"
+    ]
+  }
+  </script>
+
+  <script type="module" crossorigin src="/-DelMare/assets/index-Bmk6hOd7.js"></script>
+  <link rel="stylesheet" crossorigin href="/-DelMare/assets/index-C-VHa4fx.css">
+</head>
+
+<body>
+  <a href="#produtos" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-creme focus:px-4 focus:py-3 focus:text-sm">Pular para a vitrine</a>
+
+  <!-- 1. Barra superior -->
+  <div class="marquee overflow-hidden bg-cacau py-2 text-dourado-claro">
+    <p id="announceText" class="sr-only"></p>
+    <div id="marquee" class="marquee-track" aria-hidden="true"></div>
+  </div>
+
+  <!-- 2. Header -->
+  <header id="header" class="sticky top-0 z-30 border-b border-borda bg-creme/95 backdrop-blur">
+    <div class="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-2 sm:px-4 md:h-20 lg:px-8">
+      <div class="flex items-center">
+        <button type="button" class="icon-btn lg:hidden" data-open-menu aria-label="Abrir menu" aria-controls="menu"><span data-icon="menu" class="h-6 w-6"></span></button>
+        <button type="button" class="icon-btn lg:w-auto lg:gap-2.5 lg:px-2" data-go-search aria-label="Buscar peças">
+          <span data-icon="search" class="h-5 w-5"></span><span class="hidden text-[11px] font-medium uppercase tracking-[.22em] lg:inline">Buscar</span>
+        </button>
+      </div>
+
+      <!-- LOGO: quando a cliente enviar o arquivo, trocar o texto por
+           <img src="/-DelMare/brand/logo-delmare.png" alt="DelMare Moda Praia" width="..." height="..." class="h-10 w-auto md:h-12" /> -->
+      <a href="#inicio" class="focus-ring flex flex-col items-center rounded-md px-2 py-1 text-cacau" aria-label="DelMare Moda Praia, ir para o início">
+        <span class="font-display text-[28px] font-semibold leading-none tracking-[.02em] md:text-[34px]">DelMare</span>
+        <span class="mt-1 text-[8px] font-medium uppercase leading-none tracking-[.5em] text-dourado-forte md:text-[9px]">Moda Praia</span>
+      </a>
+
+      <div class="flex items-center justify-end">
+        <button type="button" class="icon-btn" data-show-favs aria-label="Ver favoritos">
+          <span data-icon="heart" class="h-5 w-5"></span><span id="favCount" class="count-badge" hidden>0</span>
+        </button>
+        <button type="button" class="icon-btn" data-open-cart aria-label="Abrir sacola" aria-controls="cart">
+          <span data-icon="bag" class="h-[22px] w-[22px]"></span><span id="cartCount" class="count-badge" aria-live="polite" hidden>0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label="Principal" class="hidden border-t border-borda lg:block">
+      <ul class="mx-auto flex h-12 max-w-7xl items-center justify-center gap-10 px-8">
+        <li><a href="#produtos" data-filter-go="novidade" class="nav-link">Novidades</a></li>
+        <li data-requires="feminino"><a href="#produtos" data-filter-go="feminino" class="nav-link">Feminino</a></li>
+        <li data-requires="masculino"><a href="#produtos" data-filter-go="masculino" class="nav-link">Masculino</a></li>
+        <li><a href="#produtos" data-filter-go="bolsas-acessorios" class="nav-link">Bolsas &amp; Acessórios</a></li>
+        <li><a data-ig-praia href="https://www.instagram.com/delmare.praiafem/" target="_blank" rel="noopener" class="nav-link">Praia</a></li>
+        <li data-requires="plus-size"><a href="#produtos" data-filter-go="plus-size" class="nav-link">Plus Size</a></li>
+        <li><a href="#malinha" class="nav-link !text-mar-forte">Malinha</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- 3. Hero (conteúdo em src/data/banners.json, tipo "hero") -->
+    <section id="inicio" aria-labelledby="heroTitle" class="relative bg-areia-claro md:grid md:grid-cols-2"></section>
+
+    <!-- 4. Benefícios -->
+    <section aria-label="Vantagens de comprar na DelMare" class="border-b border-borda bg-creme">
+      <ul id="benefits" class="no-scrollbar mx-auto flex max-w-7xl snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-4 md:overflow-visible"></ul>
+    </section>
+
+    <!-- 5. Categorias -->
+    <section id="categorias" aria-labelledby="catTitle" class="py-16 md:py-28">
+      <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="eyebrow text-dourado-forte">Categorias</p>
+          <h2 id="catTitle" class="section-title mt-4">Escolha por onde começar</h2>
+        </div>
+        <ul id="catGrid" class="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 md:mx-0 md:mt-14 md:grid md:gap-6 md:overflow-visible md:px-0"></ul>
+      </div>
+    </section>
+
+    <!-- 6. Marcas (em texto; logos só com autorização de revenda) -->
+    <section aria-labelledby="brandsTitle" class="border-y border-borda bg-areia-claro py-12 md:py-16">
+      <div class="mx-auto max-w-7xl px-4 text-center lg:px-8">
+        <h2 id="brandsTitle" class="eyebrow text-tinta/60">Marcas que você encontra na loja</h2>
+        <p id="brands" class="mt-5 flex flex-wrap items-baseline justify-center gap-x-5 gap-y-2 font-display text-4xl font-semibold text-cacau/60 md:gap-x-8 md:text-6xl"></p>
+      </div>
+    </section>
+
+    <!-- 7. Vitrine -->
+    <section id="produtos" aria-labelledby="shopTitle" class="py-16 md:py-28">
+      <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <p class="eyebrow text-dourado-forte">Vitrine</p>
+            <h2 id="shopTitle" class="section-title mt-4">Novidades da semana</h2>
+          </div>
+          <p id="resultCount" class="hidden shrink-0 pb-2 text-[11px] font-medium uppercase tracking-[.2em] text-tinta/55 sm:block" aria-live="polite"></p>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-4 border-y border-borda py-2 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <div id="chips" role="toolbar" aria-label="Filtrar peças" class="no-scrollbar -mx-4 flex gap-7 overflow-x-auto px-4 lg:mx-0 lg:px-0"></div>
+          <div class="flex items-center gap-3 border-t border-borda pt-3 lg:border-0 lg:pt-0">
+            <form id="searchForm" role="search" class="min-w-0 flex-1 lg:w-64 lg:flex-none">
+              <label for="searchInput" class="sr-only">Buscar na vitrine</label>
+              <div class="flex h-11 items-center gap-2 border-b border-tinta/30 focus-within:border-tinta">
+                <span data-icon="search" class="h-4 w-4 text-tinta/50"></span>
+                <input id="searchInput" type="search" autocomplete="off" placeholder="Buscar peça, marca ou cor" class="h-full w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-tinta/40" />
+              </div>
+            </form>
+            <label for="sortSelect" class="sr-only">Ordenar por</label>
+            <select id="sortSelect" class="focus-ring h-11 shrink-0 cursor-pointer rounded-md border border-borda bg-creme pl-3 pr-8 text-[13px] text-tinta"></select>
+          </div>
+        </div>
+
+        <div id="grid" class="mt-10 grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4 lg:gap-y-16"></div>
+
+        <div id="empty" class="py-20 text-center" hidden>
+          <p id="emptyMsg" class="font-display text-3xl font-semibold text-oceano-marinho"></p>
+          <button type="button" data-filter-go="todos" class="btn-outline mt-8">Ver todas as peças</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Monte o look (conteúdo em banners.json, tipo "look") -->
+    <section id="look" aria-labelledby="lookTitle" class="bg-areia-claro py-16 md:py-28">
+      <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="eyebrow text-dourado-forte">Monte o look</p>
+          <h2 id="lookTitle" class="section-title mt-4">Looks prontos, peça por peça</h2>
+          <p class="mt-5 max-w-lg text-[15px] leading-relaxed text-tinta/70">Escolha o tamanho de cada peça e leve a produção inteira de uma vez.</p>
+        </div>
+        <div id="lookList" class="mt-12 space-y-20 md:mt-20 md:space-y-28"></div>
+      </div>
+    </section>
+
+    <!-- 9. Malinha DelMare -->
+    <section id="malinha" aria-labelledby="malinhaTitle" class="bg-oceano-marinho text-creme">
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:py-28 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:px-8">
+        <div>
+          <p class="eyebrow text-dourado-claro">Serviço exclusivo</p>
+          <h2 id="malinhaTitle" class="mt-4 font-display text-5xl font-semibold leading-[1] md:text-7xl">Malinha DelMare</h2>
+          <p class="mt-6 max-w-md text-lg leading-relaxed text-creme/80">Sem tempo de vir à loja? A gente monta uma malinha com looks no seu estilo para você provar em casa, sem compromisso.</p>
+          <ol class="mt-10 space-y-6 border-t border-creme/15 pt-8">
+            <li class="flex gap-5"><span class="font-display text-3xl font-semibold leading-none text-dourado-claro">01</span><div><p class="font-medium">Você conta seu estilo e tamanhos</p><p class="mt-1 text-sm text-creme/65">Preencha o formulário e fale com a gente no WhatsApp.</p></div></li>
+            <li class="flex gap-5"><span class="font-display text-3xl font-semibold leading-none text-dourado-claro">02</span><div><p class="font-medium">A gente separa as peças</p><p class="mt-1 text-sm text-creme/65">Seleção feita na loja, pensada para você.</p></div></li>
+            <li class="flex gap-5"><span class="font-display text-3xl font-semibold leading-none text-dourado-claro">03</span><div><p class="font-medium">Você prova em casa</p><p class="mt-1 text-sm text-creme/65">Fica só com o que amar. O resto volta para a loja.</p></div></li>
+          </ol>
+        </div>
+
+        <form id="malinhaForm" class="self-start rounded-md bg-creme p-6 text-tinta md:p-10" novalidate>
+          <p class="font-display text-3xl font-semibold text-oceano-marinho">Quero minha malinha</p>
+          <p class="mt-2 text-sm text-tinta/65">Leva menos de um minuto. Respondemos pelo WhatsApp.</p>
+          <div class="mt-8 grid gap-5 sm:grid-cols-2">
+            <label class="field">
+              <span class="field-label">Seu nome</span>
+              <input name="mNome" data-rule="primeiroNome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar" aria-describedby="err-mNome" />
+              <span id="err-mNome" class="field-err">Informe seu nome.</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Bairro e cidade</span>
+              <input name="local" type="text" autocomplete="address-level2" placeholder="Ex.: Jardim, Santo André" aria-describedby="err-local" />
+              <span id="err-local" class="field-err">Informe bairro e cidade.</span>
+            </label>
+          </div>
+          <fieldset class="mt-6">
+            <legend class="field-label">Tamanhos que você usa</legend>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <label class="choice choice-sm"><input type="checkbox" name="tamanhos" value="PP" class="sr-only" /><span class="choice-box">PP</span></label>
+              <label class="choice choice-sm"><input type="checkbox" name="tamanhos" value="P" class="sr-only" /><span class="choice-box">P</span></label>
+              <label class="choice choice-sm"><input type="checkbox" name="tamanhos" value="M" class="sr-only" /><span class="choice-box">M</span></label>
+              <label class="choice choice-sm"><input type="checkbox" name="tamanhos" value="G" class="sr-only" /><span class="choice-box">G</span></label>
+              <label class="choice choice-sm"><input type="checkbox" name="tamanhos" value="GG" class="sr-only" /><span class="choice-box">GG</span></label>
+              <label class="choice choice-sm"><input type="checkbox" name="tamanhos" value="36 a 40" class="sr-only" /><span class="choice-box">36–40</span></label>
+              <label class="choice choice-sm"><input type="checkbox" name="tamanhos" value="42 a 44" class="sr-only" /><span class="choice-box">42–44</span></label>
+              <label class="choice choice-sm"><input type="checkbox" name="tamanhos" value="Plus 46 a 54" class="sr-only" /><span class="choice-box">Plus 46–54</span></label>
+            </div>
+          </fieldset>
+          <label class="field mt-6">
+            <span class="field-label">Estilo preferido</span>
+            <select name="estilo">
+              <option>Casual do dia a dia</option>
+              <option>Praia e verão</option>
+              <option>Trabalho</option>
+              <option>Passeio e festa</option>
+              <option>Jeans</option>
+              <option>Me surpreenda</option>
+            </select>
+          </label>
+          <label class="field mt-6">
+            <span class="field-label">Observações (opcional)</span>
+            <textarea name="obs" rows="2" placeholder="Cores que ama, peças que procura, ocasião..."></textarea>
+          </label>
+          <button type="submit" class="btn-primary mt-8 w-full"><span data-icon="whatsapp" class="h-5 w-5"></span>Montar minha malinha</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 10. Depoimentos: só aparece quando src/data/reviews.json tiver depoimentos reais -->
+    <section id="depoimentos" aria-labelledby="revTitle" class="py-16 md:py-28" hidden>
+      <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <p class="eyebrow text-dourado-forte">Clientes</p>
+        <h2 id="revTitle" class="section-title mt-4">Quem veste DelMare</h2>
+        <div id="reviewList" class="mt-12 grid gap-10 md:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 11. Instagram -->
+    <section id="instagram" aria-labelledby="igTitle" class="py-16 md:py-28">
+      <div class="mx-auto max-w-5xl px-4 lg:px-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="eyebrow text-dourado-forte">@del.mare_modapraia</p>
+            <h2 id="igTitle" class="section-title mt-4">Direto do nosso Instagram</h2>
+          </div>
+          <a data-ig href="https://www.instagram.com/del.mare_modapraia/" target="_blank" rel="noopener" class="btn-secondary self-start md:self-auto"><span data-icon="instagram" class="h-5 w-5"></span>Seguir @del.mare_modapraia</a>
+        </div>
+        <ul id="igGrid" class="mt-10 grid grid-cols-3 gap-1 md:mt-14 md:gap-3"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Rodapé -->
+  <footer id="contato" class="bg-cacau text-creme">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+      <div class="grid gap-8 border-b border-creme/15 py-14 md:grid-cols-2 md:items-end md:gap-16 md:py-20">
+        <div>
+          <p class="eyebrow text-dourado-claro">Clube DelMare</p>
+          <h2 class="mt-4 font-display text-4xl font-semibold leading-tight md:text-5xl">Novidades antes de todo mundo.</h2>
+          <p class="mt-3 max-w-md text-sm text-creme/70">Deixe seu e-mail e a gente avisa quando chegarem peças novas na loja.</p>
+        </div>
+        <form id="clubForm" class="flex flex-col gap-3 sm:flex-row" novalidate>
+          <label for="clubEmail" class="sr-only">Seu e-mail</label>
+          <input id="clubEmail" name="email" type="email" required autocomplete="email" placeholder="seu@email.com" class="h-12 min-w-0 flex-1 rounded-md border border-creme/30 bg-transparent px-4 text-[15px] text-creme placeholder:text-creme/45 focus:border-dourado-claro focus:outline-none focus-visible:ring-2 focus-visible:ring-dourado-claro" />
+          <button type="submit" class="btn bg-creme text-cacau hover:bg-dourado-claro focus-visible:ring-dourado-claro focus-visible:ring-offset-cacau">Quero participar</button>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 py-14 text-sm lg:grid-cols-[1.3fr_1fr_1fr_1.3fr_1fr]">
+        <div class="col-span-2 lg:col-span-1">
+          <p class="font-display text-4xl font-semibold leading-none">DelMare</p>
+          <p class="mt-2 text-[9px] font-medium uppercase tracking-[.5em] text-dourado-claro">Moda Praia &amp; Casual</p>
+          <p class="mt-5 max-w-xs leading-relaxed text-creme/65">Do mar à cidade, com estilo. Peças selecionadas na nossa loja em Santo André.</p>
+        </div>
+        <nav aria-labelledby="fNav">
+          <h3 id="fNav" class="text-[11px] font-medium uppercase tracking-[.22em] text-dourado-claro">Navegue</h3>
+          <ul class="mt-4 space-y-1.5">
+            <li><a href="#produtos" data-filter-go="novidade" class="foot-link">Novidades</a></li>
+            <li><a href="#categorias" class="foot-link">Categorias</a></li>
+            <li><a href="#look" class="foot-link">Monte o look</a></li>
+            <li><a href="#malinha" class="foot-link">Malinha DelMare</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="fHelp">
+          <h3 id="fHelp" class="text-[11px] font-medium uppercase tracking-[.22em] text-dourado-claro">Atendimento</h3>
+          <ul class="mt-4 space-y-1.5">
+            <li><a data-wa href="#" target="_blank" rel="noopener" class="foot-link">WhatsApp <span data-config="whatsappDisplay"></span></a></li>
+            <li><button type="button" data-open-guide class="foot-link text-left">Guia de medidas</button></li>
+            <li><a data-wa href="#" target="_blank" rel="noopener" class="foot-link">Trocas</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3 class="text-[11px] font-medium uppercase tracking-[.22em] text-dourado-claro">Loja física</h3>
+          <p class="mt-4 leading-relaxed text-creme/75" data-config="address"></p>
+          <p class="mt-2 leading-relaxed text-creme/60" data-config="hours"></p>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-medium uppercase tracking-[.22em] text-dourado-claro">Redes</h3>
+          <ul class="mt-4 space-y-1.5">
+            <li><a data-ig href="https://www.instagram.com/del.mare_modapraia/" target="_blank" rel="noopener" class="foot-link">@del.mare_modapraia</a></li>
+            <li><a data-ig-praia href="https://www.instagram.com/delmare.praiafem/" target="_blank" rel="noopener" class="foot-link">@delmare.praiafem</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4 border-t border-creme/15 pb-24 pt-6 text-xs text-creme/60 md:flex-row md:items-center md:justify-between md:pb-8">
+        <ul class="flex gap-2" aria-label="Formas de pagamento">
+          <li class="rounded-sm border border-creme/25 px-2.5 py-1 font-medium text-creme/80">Pix</li>
+          <li class="rounded-sm border border-creme/25 px-2.5 py-1 font-medium text-creme/80">Cartão de crédito</li>
+        </ul>
+        <p>© <span id="year">2026</span> DelMare Moda Praia &amp; Casual · CNPJ <span data-config="cnpj"></span></p>
+        <p>Desenvolvido por <a href="https://kadosh-tech.vercel.app/" target="_blank" rel="noopener" class="foot-link font-medium text-creme">Kadosh Tech</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 13. WhatsApp flutuante (some quando sacola/checkout estão abertos) -->
+  <a id="waFloat" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar com a DelMare no WhatsApp (11) 97293-9896"
+    class="fixed bottom-4 right-4 z-20 grid h-14 w-14 place-items-center rounded-full bg-mar-forte text-white shadow-areia transition-colors hover:bg-oceano focus-ring md:bottom-6 md:right-6">
+    <span data-icon="whatsapp" class="h-7 w-7"></span>
+  </a>
+
+  <!-- Menu mobile -->
+  <dialog id="menu" class="drawer drawer-left" aria-label="Menu">
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between border-b border-borda px-5 py-3">
+        <span class="font-display text-2xl font-semibold text-cacau">DelMare</span>
+        <button type="button" data-close class="icon-btn -mr-2" aria-label="Fechar menu"><span data-icon="close" class="h-5 w-5"></span></button>
+      </div>
+      <nav aria-label="Menu" class="flex-1 overflow-y-auto px-5 py-4">
+        <ul>
+          <li><a href="#produtos" data-filter-go="novidade" class="menu-link">Novidades</a></li>
+          <li data-requires="feminino"><a href="#produtos" data-filter-go="feminino" class="menu-link">Feminino</a></li>
+          <li data-requires="masculino"><a href="#produtos" data-filter-go="masculino" class="menu-link">Masculino</a></li>
+          <li><a href="#produtos" data-filter-go="bolsas-acessorios" class="menu-link">Bolsas &amp; Acessórios</a></li>
+          <li><a data-ig-praia href="https://www.instagram.com/delmare.praiafem/" target="_blank" rel="noopener" class="menu-link">Praia <span data-icon="external" class="h-5 w-5 text-tinta/40"></span></a></li>
+          <li data-requires="plus-size"><a href="#produtos" data-filter-go="plus-size" class="menu-link">Plus Size</a></li>
+          <li><a href="#malinha" class="menu-link">Malinha DelMare</a></li>
+          <li><a href="#look" class="menu-link">Monte o look</a></li>
+        </ul>
+      </nav>
+      <div class="border-t border-borda p-5 text-sm">
+        <p class="eyebrow text-dourado-forte">Loja física</p>
+        <p class="mt-2 text-tinta/80" data-config="address"></p>
+        <p class="mt-1 text-tinta/55" data-config="hours"></p>
+        <a data-wa href="#" target="_blank" rel="noopener" class="btn-primary mt-5 w-full"><span data-icon="whatsapp" class="h-5 w-5"></span>WhatsApp <span data-config="whatsappDisplay"></span></a>
+        <a data-ig href="https://www.instagram.com/del.mare_modapraia/" target="_blank" rel="noopener" class="btn-outline mt-2 w-full"><span data-icon="instagram" class="h-5 w-5"></span>Instagram</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Sacola -->
+  <dialog id="cart" class="drawer" aria-labelledby="cartTitle">
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between border-b border-borda px-5 py-3">
+        <h2 id="cartTitle" class="font-display text-3xl font-semibold text-oceano-marinho">Sacola <span id="cartTitleCount" class="font-sans text-sm font-normal text-tinta/55"></span></h2>
+        <button type="button" data-close class="icon-btn -mr-2" aria-label="Fechar sacola"><span data-icon="close" class="h-5 w-5"></span></button>
+      </div>
+      <div id="shipBox" class="border-b border-borda bg-areia-claro px-5 py-3.5"></div>
+      <div id="cartBody" class="flex-1 overflow-y-auto px-5"></div>
+      <div id="cartFooter" class="border-t border-borda px-5 pb-5 pt-4"></div>
+    </div>
+  </dialog>
+
+  <!-- Quick-view do produto (bottom sheet no mobile) -->
+  <dialog id="quickview" class="sheet" aria-labelledby="qvTitle">
+    <div class="sheet-inner relative">
+      <button type="button" data-close class="icon-btn absolute right-2 top-2 z-10 rounded-full bg-creme/90" aria-label="Fechar"><span data-icon="close" class="h-5 w-5"></span></button>
+      <div id="qvBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Guia de medidas. PLACEHOLDER: valores de referência, confirmar com a loja -->
+  <dialog id="sizeguide" class="sheet sheet-narrow" aria-labelledby="sgTitle">
+    <div class="sheet-inner px-5 pb-8 pt-6 md:px-10 md:py-10">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="eyebrow text-dourado-forte">Medidas em centímetros</p>
+          <h2 id="sgTitle" class="mt-2 font-display text-4xl font-semibold text-oceano-marinho">Guia de medidas</h2>
+        </div>
+        <button type="button" data-close class="icon-btn -mr-2" aria-label="Fechar guia de medidas"><span data-icon="close" class="h-5 w-5"></span></button>
+      </div>
+      <p class="mt-4 rounded-md bg-areia-claro px-4 py-3 text-[13px] text-tinta/75">Valores de referência. As medidas variam por marca: na dúvida, chame a gente no WhatsApp.</p>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full min-w-[420px] text-left text-sm">
+          <caption class="sr-only">Tamanhos PP a GG</caption>
+          <thead class="text-[11px] uppercase tracking-[.16em] text-tinta/60"><tr class="border-b border-borda"><th class="py-2.5 font-medium">Tamanho</th><th class="font-medium">Busto</th><th class="font-medium">Cintura</th><th class="font-medium">Quadril</th></tr></thead>
+          <tbody class="divide-y divide-borda">
+            <tr><th class="py-2.5 font-semibold">PP / 36</th><td>80–84</td><td>62–66</td><td>88–92</td></tr>
+            <tr><th class="py-2.5 font-semibold">P / 38</th><td>84–88</td><td>66–70</td><td>92–96</td></tr>
+            <tr><th class="py-2.5 font-semibold">M / 40</th><td>88–92</td><td>70–74</td><td>96–100</td></tr>
+            <tr><th class="py-2.5 font-semibold">G / 42</th><td>92–98</td><td>74–80</td><td>100–106</td></tr>
+            <tr><th class="py-2.5 font-semibold">GG / 44</th><td>98–104</td><td>80–86</td><td>106–112</td></tr>
+          </tbody>
+        </table>
+        <table class="mt-8 w-full min-w-[420px] text-left text-sm">
+          <caption class="mb-2 text-left font-display text-2xl font-semibold text-cacau">Plus Size</caption>
+          <thead class="text-[11px] uppercase tracking-[.16em] text-tinta/60"><tr class="border-b border-borda"><th class="py-2.5 font-medium">Tamanho</th><th class="font-medium">Busto</th><th class="font-medium">Cintura</th><th class="font-medium">Quadril</th></tr></thead>
+          <tbody class="divide-y divide-borda">
+            <tr><th class="py-2.5 font-semibold">46</th><td>104–108</td><td>88–92</td><td>114–118</td></tr>
+            <tr><th class="py-2.5 font-semibold">48</th><td>108–112</td><td>92–96</td><td>118–122</td></tr>
+            <tr><th class="py-2.5 font-semibold">50</th><td>112–118</td><td>96–102</td><td>122–128</td></tr>
+            <tr><th class="py-2.5 font-semibold">52</th><td>118–124</td><td>102–108</td><td>128–134</td></tr>
+            <tr><th class="py-2.5 font-semibold">54</th><td>124–130</td><td>108–114</td><td>134–140</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Checkout em 2 etapas, finaliza no WhatsApp -->
+  <dialog id="checkout" class="sheet sheet-narrow" aria-labelledby="coTitle">
+    <div class="sheet-inner">
+      <div class="sticky top-0 z-10 flex items-center justify-between border-b border-borda bg-creme px-5 py-4 md:px-8">
+        <div>
+          <p id="coStepLabel" class="text-[11px] font-medium uppercase tracking-[.2em] text-dourado-forte">Etapa 1 de 2 · Seus dados</p>
+          <h2 id="coTitle" class="mt-1 font-display text-3xl font-semibold text-oceano-marinho">Finalizar pedido</h2>
+        </div>
+        <button type="button" data-close class="icon-btn -mr-2" aria-label="Fechar checkout"><span data-icon="close" class="h-5 w-5"></span></button>
+      </div>
+
+      <form id="coForm" class="px-5 pb-8 pt-6 md:px-8" novalidate>
+        <div id="coSummary"></div>
+
+        <fieldset class="mt-8">
+          <legend class="font-display text-2xl font-semibold text-cacau">Seus dados</legend>
+          <div class="mt-4 grid gap-5 sm:grid-cols-2">
+            <label class="field sm:col-span-2">
+              <span class="field-label">Nome completo</span>
+              <input name="nome" type="text" autocomplete="name" placeholder="Nome e sobrenome" aria-describedby="err-nome" />
+              <span id="err-nome" class="field-err">Informe nome e sobrenome.</span>
+            </label>
+            <label class="field">
+              <span class="field-label">WhatsApp</span>
+              <input name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" data-mask="phone" placeholder="(11) 90000-0000" aria-describedby="err-whatsapp" />
+              <span id="err-whatsapp" class="field-err">Informe um telefone com DDD.</span>
+            </label>
+            <label class="field">
+              <span class="field-label">CPF <span class="normal-case tracking-normal text-tinta/45">(opcional)</span></span>
+              <input name="cpf" type="text" inputmode="numeric" data-mask="cpf" placeholder="000.000.000-00" aria-describedby="err-cpf" />
+              <span id="err-cpf" class="field-err">CPF inválido. Confira os números ou deixe em branco.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-8">
+          <legend class="font-display text-2xl font-semibold text-cacau">Pagamento</legend>
+          <div class="mt-4 grid gap-2 sm:grid-cols-2">
+            <label class="choice"><input type="radio" name="pagamento" value="pix" checked class="sr-only" /><span class="choice-box"><span class="font-semibold">Pix</span><span id="coPixHint" class="mt-0.5 text-[12px] text-mar-forte"></span></span></label>
+            <label class="choice"><input type="radio" name="pagamento" value="cartao" class="sr-only" /><span class="choice-box"><span class="font-semibold">Cartão de crédito</span><span id="coCardHint" class="mt-0.5 text-[12px] text-tinta/60"></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-8">
+          <legend class="font-display text-2xl font-semibold text-cacau">Entrega</legend>
+          <div class="mt-4 grid gap-2 sm:grid-cols-2">
+            <label class="choice"><input type="radio" name="entrega" value="entrega" checked class="sr-only" /><span class="choice-box"><span class="font-semibold">Entrega no endereço</span><span id="coShipHint" class="mt-0.5 text-[12px] text-tinta/60"></span></span></label>
+            <label class="choice"><input type="radio" name="entrega" value="retirar" class="sr-only" /><span class="choice-box"><span class="font-semibold">Retirar na loja</span><span class="mt-0.5 text-[12px] text-tinta/60">Santo André, sem custo</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset id="coAddress" class="mt-6">
+          <legend class="sr-only">Endereço de entrega</legend>
+          <div class="grid gap-5 sm:grid-cols-6">
+            <label class="field sm:col-span-2">
+              <span class="field-label">CEP</span>
+              <input name="cep" type="text" inputmode="numeric" autocomplete="postal-code" data-mask="cep" placeholder="00000-000" aria-describedby="err-cep" />
+              <span id="err-cep" class="field-err">CEP com 8 dígitos.</span>
+            </label>
+            <label class="field sm:col-span-4">
+              <span class="field-label">Endereço</span>
+              <input name="endereco" type="text" autocomplete="street-address" placeholder="Rua, número e complemento" aria-describedby="err-endereco" />
+              <span id="err-endereco" class="field-err">Informe rua e número.</span>
+            </label>
+            <label class="field sm:col-span-3">
+              <span class="field-label">Bairro</span>
+              <input name="bairro" type="text" placeholder="Seu bairro" aria-describedby="err-bairro" />
+              <span id="err-bairro" class="field-err">Informe o bairro.</span>
+            </label>
+            <label class="field sm:col-span-3">
+              <span class="field-label">Cidade</span>
+              <input name="cidade" type="text" autocomplete="address-level2" placeholder="Cidade / UF" aria-describedby="err-cidade" />
+              <span id="err-cidade" class="field-err">Informe a cidade.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn-primary mt-10 w-full">Revisar pedido</button>
+        <p class="mt-3 text-center text-[12px] text-tinta/50">Seus dados vão só na mensagem para a loja.</p>
+      </form>
+
+      <div id="coReview" class="px-5 pb-8 pt-6 md:px-8" hidden>
+        <h3 id="coReviewTitle" tabindex="-1" class="font-display text-2xl font-semibold text-cacau outline-none">Confira seu pedido</h3>
+        <p class="mt-2 text-sm text-tinta/65">Esta é a mensagem que vai para o WhatsApp da loja. A confirmação de estoque, frete e pagamento acontece por lá.</p>
+        <pre id="coPreview" class="mt-5 whitespace-pre-wrap rounded-md border border-borda bg-white p-4 font-sans text-[13px] leading-relaxed text-tinta"></pre>
+        <button type="button" id="coSend" class="btn-primary mt-6 w-full"><span data-icon="whatsapp" class="h-5 w-5"></span>Finalizar pelo WhatsApp</button>
+        <button type="button" id="coBack" class="btn-outline mt-2 w-full">Voltar e editar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" aria-hidden="true"></div>
+  <p id="srLive" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>
