@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Estoque e painel — Maré Alta Moda (demonstração)</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#3B2416" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233B2416'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23E3C68E'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" />
+  <script type="module" crossorigin src="/-DelMare/assets/admin-DcUusqFF.js"></script>
+  <link rel="modulepreload" crossorigin href="/-DelMare/assets/ui-CuPDdb8I.js">
+  <link rel="modulepreload" crossorigin href="/-DelMare/assets/shell-DfgKEh0g.js">
+  <link rel="stylesheet" crossorigin href="/-DelMare/assets/ui-OcvBvNSj.css">
+</head>
+<body class="flex min-h-screen flex-col">
+  <div id="shellHeader"></div>
+
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 lg:px-8 lg:py-10">
+    <!-- Painel -->
+    <section aria-labelledby="dashTitle">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow text-dourado-forte">Gestão da loja</p>
+          <h1 id="dashTitle" class="mt-2 font-display text-4xl font-semibold text-oceano-marinho md:text-5xl">Painel de vendas</h1>
+          <p id="periodLabel" class="mt-2 text-sm text-tinta/60"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="seg" role="group" aria-label="Período">
+            <button type="button" data-period="dia" aria-pressed="true">Hoje</button>
+            <button type="button" data-period="mes" aria-pressed="false">Este mês</button>
+          </div>
+          <button type="button" id="resetDemo" class="btn-outline btn-sm !px-3"><span data-icon="reset" class="h-4 w-4"></span>Restaurar exemplo</button>
+        </div>
+      </div>
+
+      <ul id="kpis" class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"></ul>
+
+      <div class="mt-4 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+        <section class="panel p-5 md:p-6" aria-labelledby="topTitle">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="topTitle" class="font-display text-2xl font-semibold text-cacau">Top 5 mais vendidos</h2>
+            <span class="demo-tag">Exemplo</span>
+          </div>
+          <ol id="topList" class="mt-5 space-y-4"></ol>
+        </section>
+        <section class="panel p-5 md:p-6" aria-labelledby="chanTitle">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="chanTitle" class="font-display text-2xl font-semibold text-cacau">Vendas por canal</h2>
+            <span class="demo-tag">Exemplo</span>
+          </div>
+          <div id="channels" class="mt-5"></div>
+        </section>
+      </div>
+
+      <section class="panel mt-4" aria-labelledby="lastTitle">
+        <div class="flex items-center justify-between gap-3 px-5 pt-5 md:px-6">
+          <h2 id="lastTitle" class="font-display text-2xl font-semibold text-cacau">Últimas vendas</h2>
+          <span class="demo-tag">Exemplo</span>
+        </div>
+        <div class="relative mt-3 overflow-x-auto">
+          <table class="data-table min-w-[640px]">
+            <thead><tr><th scope="col">Nº</th><th scope="col">Quando</th><th scope="col">Canal</th><th scope="col">Itens</th><th scope="col">Pagamento</th><th scope="col" class="text-right">Total</th></tr></thead>
+            <tbody id="lastSales"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- Estoque -->
+    <section id="estoque" aria-labelledby="stockTitle" class="mt-14 md:mt-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow text-dourado-forte">Estoque único · site, checkout e PDV</p>
+          <h2 id="stockTitle" class="mt-2 font-display text-4xl font-semibold text-oceano-marinho md:text-5xl">Estoque</h2>
+          <p id="stockSummary" class="mt-2 text-sm text-tinta/60" aria-live="polite"></p>
+        </div>
+        <button type="button" data-entry class="btn-primary"><span data-icon="box" class="h-5 w-5"></span>Entrada de mercadoria</button>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <label for="stockSearch" class="sr-only">Buscar no estoque</label>
+        <div class="panel flex h-12 flex-1 items-center gap-2 px-3.5">
+          <span data-icon="search" class="h-4 w-4 text-tinta/50"></span>
+          <input id="stockSearch" type="search" autocomplete="off" placeholder="Buscar por nome, código ou cor" class="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-tinta/40" />
+        </div>
+        <label for="stockFilter" class="sr-only">Filtrar estoque</label>
+        <select id="stockFilter" class="focus-ring h-12 rounded-md border border-borda bg-white px-3 pr-8 text-sm">
+          <option value="todos">Todos os produtos</option>
+          <option value="alerta">Só com alerta (menos de 3)</option>
+          <option value="esgotado">Com variação esgotada</option>
+        </select>
+      </div>
+
+      <div class="panel relative mt-4 overflow-x-auto">
+        <table class="data-table min-w-[860px]">
+          <thead><tr>
+            <th scope="col">Código</th><th scope="col">Produto</th><th scope="col" class="text-right">Preço</th>
+            <th scope="col">Quantidade por tamanho e cor</th><th scope="col" class="text-right">Total</th><th scope="col"><span class="sr-only">Ações</span></th>
+          </tr></thead>
+          <tbody id="stockRows"></tbody>
+        </table>
+      </div>
+      <p class="mt-3 flex items-center gap-2 text-[12px] text-tinta/60"><span class="stock-chip stock-low !py-0.5">P · Cor 2</span> menos de 3 unidades <span class="stock-chip stock-out !py-0.5">P · Cor 0</span> esgotado</p>
+    </section>
+  </main>
+
+  <div id="shellFooter"></div>
+
+  <!-- Entrada de mercadoria -->
+  <dialog id="entry" class="sheet sheet-narrow" aria-labelledby="entryTitle">
+    <form id="entryForm" class="sheet-inner px-5 pb-8 pt-6 md:px-10 md:py-10" novalidate>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="eyebrow text-dourado-forte">Estoque</p>
+          <h2 id="entryTitle" class="mt-2 font-display text-4xl font-semibold text-oceano-marinho">Entrada de mercadoria</h2>
+        </div>
+        <button type="button" data-close class="icon-btn -mr-2" aria-label="Fechar"><span data-icon="close" class="h-5 w-5"></span></button>
+      </div>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        <label class="field sm:col-span-2"><span class="field-label">Produto</span><select id="enProduct" name="produto"></select></label>
+        <label class="field"><span class="field-label">Cor</span><select id="enColor" name="cor"></select></label>
+        <label class="field"><span class="field-label">Tamanho</span><select id="enSize" name="tamanho"></select></label>
+        <label class="field">
+          <span class="field-label">Quantidade recebida</span>
+          <input id="enQty" name="quantidade" type="number" inputmode="numeric" min="1" max="999" step="1" value="5" aria-describedby="err-quantidade" />
+          <span id="err-quantidade" class="field-err">Informe de 1 a 999 unidades.</span>
+        </label>
+        <div class="pb-1 sm:self-end">
+          <p class="field-label">Estoque desta variação</p>
+          <p id="enPreview" class="mt-2 text-lg font-semibold" aria-live="polite"></p>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary mt-8 w-full">Registrar entrada</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" aria-hidden="true"></div>
+  <p id="srLive" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

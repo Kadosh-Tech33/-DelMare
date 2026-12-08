@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PDV · Caixa — Maré Alta Moda (demonstração)</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#3B2416" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233B2416'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23E3C68E'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" />
+  <script type="module" crossorigin src="/-DelMare/assets/pdv-RMbkL0Uj.js"></script>
+  <link rel="modulepreload" crossorigin href="/-DelMare/assets/ui-CuPDdb8I.js">
+  <link rel="modulepreload" crossorigin href="/-DelMare/assets/shell-DfgKEh0g.js">
+  <link rel="modulepreload" crossorigin href="/-DelMare/assets/masks-DN96mL8S.js">
+  <link rel="stylesheet" crossorigin href="/-DelMare/assets/ui-OcvBvNSj.css">
+</head>
+<body class="flex min-h-screen flex-col">
+  <div id="shellHeader"></div>
+
+  <main class="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 lg:px-8 lg:py-4">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow text-dourado-forte">Ponto de venda · balcão</p>
+        <h1 class="mt-1 font-display text-4xl font-semibold leading-none text-oceano-marinho">Caixa</h1>
+      </div>
+      <p id="pdvToday" class="text-[13px] text-tinta/65" aria-live="polite"></p>
+    </div>
+
+    <div class="mt-5 grid gap-6 lg:mt-3 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start xl:grid-cols-[minmax(0,1fr)_420px]">
+      <!-- Produtos -->
+      <section aria-labelledby="prodTitle" class="min-w-0">
+        <h2 id="prodTitle" class="sr-only">Produtos</h2>
+        <form id="pdvSearchForm" role="search" class="panel flex items-center gap-3 px-4">
+          <label for="pdvSearch" class="sr-only">Buscar produto por nome ou código</label>
+          <span data-icon="search" class="h-5 w-5 text-tinta/50"></span>
+          <input id="pdvSearch" type="search" autocomplete="off" placeholder="Buscar por nome ou código (ex.: MA-014, vestido)" class="h-14 min-w-0 flex-1 bg-transparent lg:h-12 text-base outline-none placeholder:text-tinta/40" />
+          <kbd class="hidden rounded border border-borda px-1.5 py-0.5 text-[11px] text-tinta/50 md:inline">F2</kbd>
+        </form>
+
+        <div id="picker" class="mt-3" hidden></div>
+
+        <div class="mt-3 flex items-center justify-between">
+          <p id="resultInfo" class="text-[11px] font-medium uppercase tracking-[.18em] text-tinta/55" aria-live="polite"></p>
+        </div>
+        <ul id="results" class="panel mt-2 divide-y divide-borda overflow-hidden lg:max-h-[calc(100vh-252px)] lg:min-h-[300px] lg:overflow-y-auto"></ul>
+      </section>
+
+      <!-- Venda atual -->
+      <!-- No desktop a coluna ocupa a altura da tela: itens rolam, pagamento e "Finalizar" ficam sempre visíveis -->
+      <aside aria-labelledby="saleTitle" class="panel lg:sticky lg:top-3 lg:flex lg:h-[calc(100vh-170px)] lg:min-h-[540px] lg:flex-col">
+        <div class="flex items-center justify-between border-b border-borda px-5 py-3">
+          <h2 id="saleTitle" class="font-display text-2xl font-semibold text-cacau">Venda atual</h2>
+          <button type="button" id="pdvClear" class="h-9 text-[11px] font-medium uppercase tracking-[.16em] text-tinta/55 underline-offset-4 hover:text-tinta hover:underline focus-ring">Cancelar venda</button>
+        </div>
+        <ul id="saleLines" class="max-h-[38vh] divide-y divide-borda overflow-y-auto px-5 lg:max-h-none lg:min-h-0 lg:flex-1"></ul>
+
+        <form id="payForm" class="pdv-pay border-t border-borda px-5 pb-4 pt-3" novalidate>
+          <div class="flex items-end gap-3">
+            <label class="field flex-1">
+              <span class="field-label">Desconto (%)</span>
+              <input id="discount" name="desconto" type="number" inputmode="decimal" min="0" max="100" step="1" value="0" />
+            </label>
+            <dl id="saleTotals" class="flex-[1.4] space-y-1 pb-1 text-sm"></dl>
+          </div>
+
+          <fieldset class="mt-3">
+            <legend class="field-label">Forma de pagamento</legend>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              <label class="choice"><input type="radio" name="pagamento" value="dinheiro" class="sr-only" checked /><span class="choice-box !flex-row !items-center !justify-start gap-2 !py-2"><span data-icon="cash" class="h-5 w-5 text-oceano"></span>Dinheiro</span></label>
+              <label class="choice"><input type="radio" name="pagamento" value="pix" class="sr-only" /><span class="choice-box !flex-row !items-center !justify-start gap-2 !py-2"><span data-icon="pix" class="h-5 w-5 text-oceano"></span>Pix</span></label>
+              <label class="choice"><input type="radio" name="pagamento" value="debito" class="sr-only" /><span class="choice-box !flex-row !items-center !justify-start gap-2 !py-2"><span data-icon="card" class="h-5 w-5 text-oceano"></span>Débito</span></label>
+              <label class="choice"><input type="radio" name="pagamento" value="credito" class="sr-only" /><span class="choice-box !flex-row !items-center !justify-start gap-2 !py-2"><span data-icon="card" class="h-5 w-5 text-oceano"></span>Crédito</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset id="cashBox" class="mt-3">
+            <legend class="sr-only">Pagamento em dinheiro</legend>
+            <div class="flex items-end gap-3">
+              <label class="field flex-1">
+                <span class="field-label">Valor recebido (R$)</span>
+                <input id="received" name="recebido" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="err-recebido" />
+                <span id="err-recebido" class="field-err">Informe um valor igual ou maior que o total.</span>
+              </label>
+              <div class="flex-1 pb-1">
+                <p class="field-label">Troco</p>
+                <p id="change" class="mt-1.5 text-xl font-semibold text-mar-forte">R$ 0,00</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset id="creditBox" class="mt-3" hidden disabled>
+            <legend class="sr-only">Pagamento no crédito</legend>
+            <label class="field">
+              <span class="field-label">Parcelas</span>
+              <select id="parcelas" name="parcelas"></select>
+            </label>
+          </fieldset>
+
+          <p id="payError" role="alert" class="mt-2 min-h-[1.25rem] text-[13px] font-medium text-[#A3341F]"></p>
+          <button type="submit" id="finish" class="btn-primary mt-1 h-12 w-full text-[13px]">Finalizar venda</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <div id="shellFooter"></div>
+
+  <!-- Comprovante -->
+  <dialog id="receipt" class="sheet sheet-narrow" aria-labelledby="rcTitle">
+    <div class="sheet-inner px-5 pb-8 pt-6 md:px-10 md:py-10">
+      <div id="rcBody"></div>
+      <div class="mt-8 flex flex-col gap-2 sm:flex-row">
+        <button type="button" id="rcNew" class="btn-primary flex-1">Nova venda</button>
+        <a href="../admin/" class="btn-outline flex-1">Ver no painel</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" aria-hidden="true"></div>
+  <p id="srLive" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,67 @@
+import{A as e,F as t,H as n,I as r,J as i,N as a,O as o,P as s,T as c,U as l,V as u,W as d,Y as ee,a as f,b as p,g as m,h,j as g,l as _,o as v,p as y,q as b,s as x,t as S,tt as C,u as te,v as w,y as T}from"./ui-CuPDdb8I.js";import{a as E,i as D,o as O,r as k,s as A,t as j}from"./shell-DfgKEh0g.js";import{i as M,r as N}from"./masks-DN96mL8S.js";var P=new Map,F=null,I=(e,t,n)=>`${e}|${t}|${n}`,L=(e,t,n)=>P.get(I(e,t,n))?.qty||0,R=(e,t,n)=>Math.max(0,g(e,t,n)-L(e,t,n)),z=e=>e<C.lowStock;function B(){let e=S(`#pdvSearch`).value.trim(),t=c(m,e).sort((e,t)=>e.name.localeCompare(t.name,`pt-BR`)),n=d(e).replace(/[^a-z0-9]/g,``),r=t.find(e=>[p(e).toLowerCase().replace(`-`,``),String(e.id)].includes(n));return r?[r,...t.filter(e=>e!==r)]:t}function V(e){return e<=0?`<span class="stock-pill stock-out">Esgotado</span>`:`<span class="stock-pill ${z(e)?`stock-low`:``}">${e} un.</span>`}function H(){let e=B();S(`#resultInfo`).textContent=S(`#pdvSearch`).value.trim()?b(e.length,`produto encontrado`,`produtos encontrados`):`${b(e.length,`produto`,`produtos`)} no catálogo`,_(S(`#results`),e.length?e.map(e=>{let t=r(e.id);return`<li><button type="button" data-pick="${e.id}" class="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-areia-claro focus-ring ${F?.p.id===e.id?`bg-areia-claro`:``} ${t?``:`opacity-60`}">
+      <span class="w-14 shrink-0 text-[12px] font-medium tabular-nums text-tinta/55">${p(e)}</span>
+      <span class="min-w-0 flex-1"><span class="block truncate text-sm text-tinta">${n(e.name)}</span><span class="block text-[12px] text-tinta/55">${n(T(e))} · ${b(e.colors.length,`cor`,`cores`)} · ${s(e).join(`, `)}</span></span>
+      <span class="hidden shrink-0 text-sm font-semibold sm:block">${u(e.price)}</span>
+      ${V(t)}
+    </button></li>`}).join(``):`<li class="px-4 py-10 text-center text-sm text-tinta/60">Nenhum produto com esse nome ou código.</li>`)}function U(e){let t=w.get(e);t&&(F={p:t,color:(t.colors.find(e=>s(t).some(n=>R(t.id,n,e.name)>0))||t.colors[0]).name,size:t.sizes.length?null:o,qty:1},G(),H(),S(`#picker`).scrollIntoView({block:`nearest`,behavior:`smooth`}),S(`#picker [data-pick-color][aria-pressed="true"]`)?.focus({preventScroll:!0}))}function W(){F=null,S(`#picker`).hidden=!0,H()}function G(){let e=S(`#picker`);if(!F){e.hidden=!0;return}let{p:t,color:r,size:i,qty:a}=F,o=i?R(t.id,i,r):0;e.hidden=!1,_(e,`<div class="panel p-5 md:p-6">
+    <div class="flex items-start justify-between gap-4">
+      <div class="min-w-0">
+        <p class="text-[11px] font-medium uppercase tracking-[.18em] text-tinta/55">${p(t)} · ${n(T(t))}</p>
+        <h3 id="pickTitle" class="mt-1 font-display text-3xl font-semibold leading-tight text-oceano-marinho">${n(t.name)}</h3>
+        <p class="mt-1 text-lg font-semibold">${u(t.price)}</p>
+      </div>
+      <button type="button" data-pick-close class="icon-btn -mr-2 -mt-2" aria-label="Fechar seleção">${h(`close`,`h-5 w-5`)}</button>
+    </div>
+    <div class="mt-5 grid gap-5 md:grid-cols-2">
+      <fieldset>
+        <legend class="field-label">Cor</legend>
+        <div class="mt-2 flex flex-wrap gap-2">${t.colors.map(e=>{let i=s(t).reduce((n,r)=>n+R(t.id,r,e.name),0);return`<button type="button" data-pick-color="${n(e.name)}" aria-pressed="${e.name===r}" class="pick-btn">
+            <span class="h-4 w-4 shrink-0 rounded-full ring-1 ring-inset ring-tinta/20" style="background:${ee(e.hex)}"></span>${n(e.name)}<span class="text-[11px] ${z(i)?`text-[#A3341F]`:`text-tinta/50`}">${i}</span></button>`}).join(``)}</div>
+      </fieldset>
+      <fieldset>
+        <legend class="field-label">Tamanho <span class="normal-case tracking-normal text-tinta/45">(disponível)</span></legend>
+        <div class="mt-2 flex flex-wrap gap-2">${s(t).map(e=>{let a=R(t.id,e,r);return`<button type="button" data-pick-size="${n(e)}" aria-pressed="${e===i}" ${a?``:`disabled`} class="size-btn !h-auto min-w-[3.5rem] py-1.5 leading-tight">${n(e)}<span class="block text-[11px] font-normal ${a&&z(a)?`text-[#A3341F]`:`opacity-60`}">${a?`${a} un.`:`esgotado`}</span></button>`}).join(``)}</div>
+      </fieldset>
+    </div>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <div class="inline-flex items-center rounded-md border border-borda bg-white">
+        <button type="button" data-pick-qty="-1" ${a<=1?`disabled`:``} class="grid h-12 w-11 place-items-center disabled:opacity-30 focus-ring" aria-label="Diminuir quantidade">${h(`minus`,`h-4 w-4`)}</button>
+        <output class="w-8 text-center font-medium" aria-live="polite">${a}</output>
+        <button type="button" data-pick-qty="1" ${!i||a>=o?`disabled`:``} class="grid h-12 w-11 place-items-center disabled:opacity-30 focus-ring" aria-label="Aumentar quantidade">${h(`plus`,`h-4 w-4`)}</button>
+      </div>
+      <button type="button" data-pick-add ${i&&o?``:`disabled`} class="btn-primary flex-1 sm:flex-none">${i?`Adicionar · ${u(t.price*a)}`:`Escolha o tamanho`}</button>
+    </div>
+  </div>`)}function K(){let{p:e,color:t,size:n,qty:r}=F,i=Math.min(r,R(e.id,n,t));if(!i)return y(`Sem estoque para essa opção.`);let a=I(e.id,n,t);P.set(a,{id:e.id,size:n,color:t,qty:L(e.id,n,t)+i}),y(`${e.name} (${n} · ${t}) adicionada.`),F=null,S(`#pdvSearch`).value=``,$(),S(`#pdvSearch`).focus()}function q(){return[...P.entries()].map(([e,t])=>{let n=w.get(t.id);return{k:e,...t,p:n,total:i(n.price*t.qty)}}).filter(e=>e.p)}function ne(){let e=Number(S(`#discount`).value);return Number.isFinite(e)?Math.min(100,Math.max(0,e)):0}function J(){let e=q(),t=i(e.reduce((e,t)=>e+t.total,0)),n=ne(),r=i(t*n/100);return{ls:e,items:e.reduce((e,t)=>e+t.qty,0),subtotal:t,pct:n,discount:r,total:i(t-r)}}var Y=()=>S(`#payForm`).elements.pagamento.value;function X(){let e=J();_(S(`#saleLines`),e.ls.length?e.ls.map(e=>`<li class="py-3.5">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <p class="truncate text-sm text-tinta">${n(e.p.name)}</p>
+        <p class="text-[12px] text-tinta/55">${p(e.p)} · ${n(e.size)} · ${n(e.color)} · ${u(e.p.price)}</p>
+      </div>
+      <button type="button" data-line-remove="${n(e.k)}" class="icon-btn -mr-2 -mt-2 h-9 w-9 text-tinta/50" aria-label="Remover ${n(e.p.name)}">${h(`trash`,`h-4 w-4`)}</button>
+    </div>
+    <div class="mt-2 flex items-center justify-between">
+      <div class="inline-flex items-center rounded-md border border-borda bg-white">
+        <button type="button" data-line-qty="${n(e.k)}" data-d="-1" class="grid h-9 w-9 place-items-center focus-ring" aria-label="Diminuir">${h(`minus`,`h-3.5 w-3.5`)}</button>
+        <span class="w-7 text-center text-sm font-medium">${e.qty}</span>
+        <button type="button" data-line-qty="${n(e.k)}" data-d="1" ${e.qty>=g(e.id,e.size,e.color)?`disabled`:``} class="grid h-9 w-9 place-items-center disabled:opacity-30 focus-ring" aria-label="Aumentar">${h(`plus`,`h-3.5 w-3.5`)}</button>
+      </div>
+      <span class="text-sm font-semibold">${u(e.total)}</span>
+    </div>
+  </li>`).join(``):`<li class="py-10 text-center text-sm text-tinta/55">${h(`receipt`,`mx-auto mb-3 h-8 w-8 text-dourado`)}Busque um produto para começar a venda.</li>`),_(S(`#saleTotals`),`
+    <div class="flex justify-between text-tinta/70"><dt>Subtotal (${e.items})</dt><dd>${u(e.subtotal)}</dd></div>
+    <div class="flex justify-between ${e.discount?`text-mar-forte`:`text-tinta/45`}"><dt>Desconto</dt><dd>− ${u(e.discount)}</dd></div>
+    <div class="flex items-baseline justify-between border-t border-borda pt-1.5"><dt class="font-medium">Total</dt><dd class="text-2xl font-semibold">${u(e.total)}</dd></div>`);let t=Y(),r=S(`#cashBox`),a=S(`#creditBox`);r.hidden=r.disabled=t!==`dinheiro`,a.hidden=a.disabled=t!==`credito`;let o=l(e.total).n,s=Number(S(`#parcelas`).value)||1;_(S(`#parcelas`),Array.from({length:o},(t,n)=>`<option value="${n+1}" ${n+1===Math.min(s,o)?`selected`:``}>${n+1}x de ${u(i(e.total/(n+1)))}${n?` sem juros`:` (à vista)`}</option>`).join(``)),Z(e),S(`#finish`).textContent=e.items?`Finalizar venda · ${u(e.total)}`:`Finalizar venda`}function Z(e=J()){let t=N(S(`#received`).value),n=S(`#change`);if(Number.isNaN(t)){n.textContent=u(0),n.classList.remove(`text-[#A3341F]`);return}let r=i(t-e.total);n.textContent=r>=0?u(r):`faltam ${u(-r)}`,n.classList.toggle(`text-[#A3341F]`,r<0)}function Q(){let e=O(new Date),t=E().filter(t=>t.channel===`balcao`&&O(new Date(t.at))===e),n=E().reduce((e,t)=>Math.max(e,t.n),C.firstOrderNumber-1)+1;S(`#pdvToday`).innerHTML=`Próxima venda <strong class="font-semibold text-tinta">#${n}</strong> · hoje no balcão: ${b(t.length,`venda`,`vendas`)} <span class="demo-tag">Exemplo</span>`}function $(){H(),G(),X(),Q()}function re(){let e=S(`#payError`);e.textContent=``;let n=J();if(!n.items){e.textContent=`Adicione pelo menos um produto.`,S(`#pdvSearch`).focus();return}let r=Y(),o=null;if(r===`dinheiro`){let e=S(`#received`);o=N(e.value);let t=M(e)&&o>=n.total;if(e.closest(`.field`).classList.toggle(`invalid`,!t),!t){e.focus();return}}let s=n.ls.map(e=>({id:e.id,name:e.p.name,size:e.size,color:e.color,qty:e.qty,price:e.p.price})),c=a(s);if(c.length){e.textContent=`Estoque insuficiente: ${c.map(e=>`${w.get(e.id).name} ${e.size}/${e.color} (tem ${e.have})`).join(`; `)}.`;return}t(s);let l=D({channel:`balcao`,items:s,subtotal:n.subtotal,discount:n.discount,discountPct:n.pct,shipping:0,total:n.total,payment:r,installments:r===`credito`&&Number(S(`#parcelas`).value)||1,delivery:`balcao`,...r===`dinheiro`?{received:o,change:i(o-n.total)}:{}});P.clear(),S(`#payForm`).reset(),ie(l),$()}function ie(e){let t=new Date(e.at).toLocaleString(`pt-BR`,{dateStyle:`short`,timeStyle:`short`});_(S(`#rcBody`),`<div class="text-center">
+      <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-mar-claro text-mar-forte">${h(`check`,`h-7 w-7`)}</span>
+      <p class="eyebrow mt-5 text-dourado-forte">Venda registrada · ${t}</p>
+      <h2 id="rcTitle" class="mt-2 font-display text-4xl font-semibold text-oceano-marinho">Venda #${e.n}</h2>
+    </div>
+    <ul class="mt-6 divide-y divide-borda border-y border-borda text-sm">${e.items.map(e=>`<li class="flex justify-between gap-3 py-2.5"><span class="min-w-0">${e.qty}× ${n(e.name)} <span class="text-tinta/50">(${n(e.size)} · ${n(e.color)})</span></span><span class="shrink-0">${u(e.price*e.qty)}</span></li>`).join(``)}</ul>
+    <dl class="mt-4 space-y-1.5 text-sm">
+      <div class="flex justify-between text-tinta/70"><dt>Subtotal</dt><dd>${u(e.subtotal)}</dd></div>
+      ${e.discount?`<div class="flex justify-between text-mar-forte"><dt>Desconto (${e.discountPct}%)</dt><dd>− ${u(e.discount)}</dd></div>`:``}
+      <div class="flex items-baseline justify-between"><dt class="font-medium">Total</dt><dd class="text-2xl font-semibold">${u(e.total)}</dd></div>
+      <div class="flex justify-between text-tinta/70"><dt>Pagamento</dt><dd>${k[e.payment]}${e.payment===`credito`?` · ${e.installments}x`:``}</dd></div>
+      ${e.payment===`dinheiro`?`<div class="flex justify-between text-tinta/70"><dt>Recebido</dt><dd>${u(e.received)}</dd></div>
+      <div class="flex items-baseline justify-between text-mar-forte"><dt class="font-medium">Troco</dt><dd class="text-xl font-semibold">${u(e.change)}</dd></div>`:``}
+    </dl>
+    <p class="mt-5 text-center text-[12px] text-tinta/50">Estoque atualizado. Comprovante sem valor fiscal (demonstração).</p>`),te(S(`#receipt`)),S(`#rcNew`).focus()}function ae(){S(`#pdvSearch`).addEventListener(`input`,()=>{H()}),S(`#pdvSearchForm`).addEventListener(`submit`,e=>{e.preventDefault();let t=B();t.length&&S(`#pdvSearch`).value.trim()&&U(t[0].id)}),S(`#pdvSearch`).addEventListener(`keydown`,e=>{e.key===`Escape`&&F&&W()}),addEventListener(`keydown`,e=>{e.key===`F2`&&(e.preventDefault(),S(`#pdvSearch`).focus(),S(`#pdvSearch`).select())}),document.addEventListener(`click`,e=>{let t=e.target.closest(`[data-pick],[data-pick-close],[data-pick-color],[data-pick-size],[data-pick-qty],[data-pick-add],[data-line-remove],[data-line-qty]`);if(!t)return;let n=t.dataset;if(n.pick)return U(+n.pick);if(`pickClose`in n)return W();if(n.pickColor!==void 0)return F.color=n.pickColor,F.size&&!R(F.p.id,F.size,F.color)&&(F.size=F.p.sizes.length?null:o),F.qty=1,G(),S(`[data-pick-color="${CSS.escape(F.color)}"]`)?.focus();if(n.pickSize!==void 0)return F.size=n.pickSize,F.qty=1,G(),S(`[data-pick-size="${CSS.escape(F.size)}"]`)?.focus();if(n.pickQty)return F.qty=Math.min(Math.max(1,F.qty+ +n.pickQty),Math.max(1,R(F.p.id,F.size,F.color))),G(),S(`[data-pick-qty="${n.pickQty}"]:not([disabled])`)?.focus()||S(`[data-pick-add]`)?.focus();if(`pickAdd`in n)return K();if(n.lineRemove)return P.delete(n.lineRemove),$();if(n.lineQty){let e=P.get(n.lineQty);return e?(e.qty=Math.min(e.qty+Number(n.d),g(e.id,e.size,e.color)),e.qty<=0&&P.delete(n.lineQty),$()):void 0}}),S(`#pdvClear`).addEventListener(`click`,()=>{P.size&&(P.clear(),S(`#payForm`).reset(),$(),y(`Venda cancelada.`))});let t=S(`#payForm`);t.addEventListener(`change`,e=>{[`pagamento`,`parcelas`].includes(e.target.name)&&X()}),t.addEventListener(`input`,e=>{e.target.id===`discount`&&X(),e.target.id===`received`&&(e.target.closest(`.field`).classList.remove(`invalid`),Z())}),t.addEventListener(`submit`,e=>{e.preventDefault(),re()}),S(`#rcNew`).addEventListener(`click`,()=>{f(S(`#receipt`)),S(`#pdvSearch`).focus()}),e(()=>{for(let[e,t]of P){let n=g(t.id,t.size,t.color);n?t.qty>n&&(t.qty=n):P.delete(e)}$()}),A(Q)}j({area:`loja`,active:`pdv`,title:`PDV`}),v(),x(),ae(),$(),S(`#pdvSearch`).focus();
